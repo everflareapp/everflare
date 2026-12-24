@@ -1,6 +1,7 @@
 {
-  // Only the landing page, as static files: no database, no store. From worker/: npx wrangler deploy -c landing.jsonc
+  // Only the landing page, as static files: no database, no store. From worker/: npx wrangler deploy -c landing.jsonc --profile everflare
   "name": "everflare",
+  "account_id": "aca03538c098e8696f20c1555732a835",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "assets": { "directory": "../landing" }

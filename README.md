@@ -5,51 +5,53 @@
   </picture>
 </h1>
 
-Cửa hàng EverShop cho Việt Nam, chạy trên Cloudflare Workers.
+**English** | [Tiếng Việt](README.vi.md)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/thuongh2/everflare)
+An EverShop store for Vietnam that runs on Cloudflare Workers.
 
-Bán hàng và bán gói thuê bao, thanh toán VietQR, payOS, VNPay, MoMo, ZaloPay, hóa đơn điện tử, thông báo Telegram và Zalo, workflow, trợ lý AI.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/everflareapp/everflare)
 
-## Cần có trước khi bấm
+Sell products and subscription plans, take payments with VietQR, payOS, VNPay, MoMo and ZaloPay, issue e-invoices, send Telegram and Zalo notifications, automate work with workflows, and use an AI assistant.
 
-1. **Tài khoản Cloudflare gói Workers Paid**, đã bật R2. Mã nguồn lớn hơn mức của gói miễn phí.
-2. **Database Postgres.** Tạo tại [neon.com](https://neon.com), chọn vùng **Singapore**, bấm **Connect** rồi chép dòng `postgresql://...`.
-3. **Tài khoản GitHub hoặc GitLab.** Cloudflare chép mã nguồn này thành một repository của bạn.
+## Before you click
 
-## Bấm nút, rồi điền ba ô
+1. **A Cloudflare account on the Workers Paid plan**, with R2 turned on. The code is larger than the free plan allows.
+2. **A Postgres database.** Create one at [neon.com](https://neon.com), choose the **Singapore** region, click **Connect** and copy the `postgresql://...` line.
+3. **A GitHub or GitLab account.** Cloudflare copies this code into a repository of your own.
 
-| Ô | Điền gì |
+## Click the button, then fill in three fields
+
+| Field | What to enter |
 | --- | --- |
-| `DATABASE_URL` | Dòng `postgresql://...` vừa chép |
-| `ADMIN_EMAIL` | Email để vào trang quản trị |
-| `ADMIN_PASSWORD` | Ít nhất 12 ký tự |
+| `DATABASE_URL` | The `postgresql://...` line you copied |
+| `ADMIN_EMAIL` | The email you will use to sign in to the admin |
+| `ADMIN_PASSWORD` | At least 12 characters |
 
-Phần còn lại để nguyên. Ô `SAMPLE_DATA` là `yes` thì cửa hàng mới có sẵn hàng mẫu để xem thử; muốn cửa hàng trống thì đổi thành `no`. Build mất khoảng 3 đến 6 phút. Xong thì mở địa chỉ `...workers.dev` mà Cloudflare đưa. Lần mở đầu tiên tạo các bảng trong database, sau đó vào `/admin` để đăng nhập. Điền sai ô nào, trang sẽ nói ô đó và chỗ sửa.
+Leave the rest as it is. With `SAMPLE_DATA` set to `yes`, a new store starts with sample products to look around; change it to `no` for an empty store. The build takes about 3 to 6 minutes. When it finishes, open the `...workers.dev` address Cloudflare gives you. The first visit creates the database tables; then go to `/admin` to sign in. If a field is wrong, the page tells you which one and where to fix it.
 
-Khóa của cổng thanh toán, SMTP, Telegram... nhập trong trang quản trị, mục Cài đặt.
+Enter payment gateway, SMTP, Telegram and other keys in the admin, under Settings.
 
-## Sau đó
+## Afterwards
 
-- **Tên miền riêng:** trong Worker, Settings, Domains & Routes, thêm Custom Domain. Email và cổng thanh toán tự dùng tên miền đó từ lần khách mở đầu tiên. Rồi sửa `workers_dev` thành `false` trong `wrangler.jsonc` để đóng địa chỉ cũ.
-- **Cập nhật:** đẩy thay đổi lên repository của bạn, Cloudflare tự build và đưa lên. Worker tự cập nhật bảng, nên hãy sao lưu database trước khi lên phiên bản mới.
-- **Database không ở Singapore:** sửa `placement.region` trong `wrangler.jsonc` cho cùng vùng.
-- **Trước khi mở bán:** đọc mục "Trước khi mở bán" trong [worker/README.md](worker/README.md).
+- **Your own domain:** in the Worker, open Settings, Domains & Routes and add a Custom Domain. Emails and payment gateways use that domain from the first customer visit. Then set `workers_dev` to `false` in `wrangler.jsonc` to close the old address.
+- **Updates:** push changes to your repository and Cloudflare builds and deploys them. The Worker updates the tables itself, so back up the database before moving to a new version.
+- **Database outside Singapore:** change `placement.region` in `wrangler.jsonc` to the same region.
+- **Before you start selling:** read the "Trước khi mở bán" section of [worker/README.md](worker/README.md) (in Vietnamese).
 
-## Chạy trên máy mình
+## Run it on your computer
 
 ```sh
 docker compose up -d
 ```
 
-Mở http://localhost:3000. Xem [extensions/vn-saas/README.md](extensions/vn-saas/README.md).
+Open http://localhost:3000. See [extensions/vn-saas/README.md](extensions/vn-saas/README.md) (in Vietnamese).
 
-## Trang giới thiệu Everflare
+## The Everflare landing page
 
-Mã nằm ở `landing/`. Muốn nó làm trang chủ thì đặt `HOME_PAGE=everflare`: với Docker, ghi vào `.env` rồi chạy `docker compose up -d --build`; với Cloudflare, thêm biến này trong Worker, Settings, Variables. Deploy bằng `worker/deploy.mjs` (hai file `Deploy ban thu`, `Deploy ban that`) thì lấy theo `.env`. Bỏ trống thì trang chủ là cửa hàng.
+The code is in `landing/`. To make it the home page, set `HOME_PAGE=everflare`: with Docker, put it in `.env` and run `docker compose up -d --build`; on Cloudflare, add the variable in the Worker under Settings, Variables. Deployments made with `worker/deploy.mjs` (the `Deploy ban thu` and `Deploy ban that` files) read it from `.env`. Leave it empty and the home page is the store.
 
-## Giấy phép
+## License
 
-GPL-3.0, theo [EverShop](https://github.com/evershopcommerce/evershop). Xem [LICENSE](LICENSE).
+GPL-3.0, following [EverShop](https://github.com/evershopcommerce/evershop). See [LICENSE](LICENSE).
 
-Everflare là dự án độc lập, dựa trên EverShop 2.4.0 và có chỉnh sửa; không thuộc và không được EverShop hay Cloudflare bảo trợ. Tên và logo của họ thuộc về chủ sở hữu tương ứng.
+Everflare is an independent project based on EverShop 2.4.0, with modifications. It is not affiliated with or endorsed by EverShop or Cloudflare. Their names and logos belong to their respective owners.

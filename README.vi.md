@@ -1,9 +1,4 @@
-<h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-    <img src="docs/logo.svg" alt="Everflare" width="360">
-  </picture>
-</h1>
+<h1><img src="docs/banner.svg" alt="Everflare" width="100%"></h1>
 
 [English](README.md) | **Tiếng Việt**
 

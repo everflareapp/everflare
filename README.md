@@ -41,6 +41,27 @@ docker compose up -d
 
 Open http://localhost:3000. See [extensions/vn-saas/README.md](extensions/vn-saas/README.md) (in Vietnamese).
 
+## Use the image from Docker Hub
+
+The published image has the store and the full admin, without the demo stores, demo pages or the landing page.
+
+```sh
+export APP_IMAGE=<docker-hub-user>/everflare:latest
+docker compose pull app && docker compose up -d --no-build
+```
+
+Do not use `COMPOSE_PROFILES=mock` with it: the fake Xinvoice is not in this image.
+
+`.github/workflows/docker.yml` builds, tests and publishes it for Intel/AMD and ARM:
+
+| Event | Published tags |
+| --- | --- |
+| Pull request | none, only build and test |
+| Push to `main` | `edge`, `sha-<commit>` |
+| Tag `v1.2.3` | `1.2.3`, `1.2`, `latest`, `sha-<commit>` |
+
+To turn publishing on, open Settings, Secrets and variables, Actions in the GitHub repository and add the variable `DOCKERHUB_USERNAME` and the secret `DOCKERHUB_TOKEN` (a Docker Hub access token with Read & Write). Run the same checks on your computer with `docker/vn-saas/check.sh <image>`.
+
 ## The Everflare landing page
 
 The code is in `landing/`. To make it the home page, set `HOME_PAGE=everflare`: with Docker, put it in `.env` and run `docker compose up -d --build`; on Cloudflare, add the variable in the Worker under Settings, Variables. Deployments made with `worker/deploy.mjs` (the `Deploy ban thu` and `Deploy ban that` files) read it from `.env`. Leave it empty and the home page is the store.

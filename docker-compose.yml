@@ -6,7 +6,8 @@ services:
     build:
       context: .
       dockerfile: docker/vn-saas/Dockerfile
-    image: evershop-vn-saas:local
+    # APP_IMAGE=<user>/everflare:latest uses the published image: docker compose pull app && docker compose up -d --no-build
+    image: ${APP_IMAGE:-evershop-vn-saas:local}
     init: true
     restart: unless-stopped
     environment:

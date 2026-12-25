@@ -41,6 +41,27 @@ docker compose up -d
 
 Mở http://localhost:3000. Xem [extensions/vn-saas/README.md](extensions/vn-saas/README.md).
 
+## Dùng image từ Docker Hub
+
+Image phát hành có cửa hàng và toàn bộ trang quản trị, không có cửa hàng demo, trang demo hay trang giới thiệu.
+
+```sh
+export APP_IMAGE=<tài-khoản-docker-hub>/everflare:latest
+docker compose pull app && docker compose up -d --no-build
+```
+
+Đừng dùng kèm `COMPOSE_PROFILES=mock`: image này không có Xinvoice giả lập.
+
+`.github/workflows/docker.yml` build, kiểm tra và phát hành cho cả Intel/AMD và ARM:
+
+| Khi nào | Tag được phát hành |
+| --- | --- |
+| Pull request | không có, chỉ build và kiểm tra |
+| Push lên `main` | `edge`, `sha-<commit>` |
+| Tag `v1.2.3` | `1.2.3`, `1.2`, `latest`, `sha-<commit>` |
+
+Để bật phát hành, vào Settings, Secrets and variables, Actions của repository trên GitHub, thêm variable `DOCKERHUB_USERNAME` và secret `DOCKERHUB_TOKEN` (access token của Docker Hub, quyền Read & Write). Chạy cùng bộ kiểm tra trên máy mình bằng `docker/vn-saas/check.sh <image>`.
+
 ## Trang giới thiệu Everflare
 
 Mã nằm ở `landing/`. Muốn nó làm trang chủ thì đặt `HOME_PAGE=everflare`: với Docker, ghi vào `.env` rồi chạy `docker compose up -d --build`; với Cloudflare, thêm biến này trong Worker, Settings, Variables. Deploy bằng `worker/deploy.mjs` (hai file `Deploy ban thu`, `Deploy ban that`) thì lấy theo `.env`. Bỏ trống thì trang chủ là cửa hàng.
